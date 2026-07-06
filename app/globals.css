@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  The palette's single source of truth is tailwind.config.ts. These variables
+  mirror it for the few places a raw CSS value is easier, mainly the timer ring
+  and chart fills. DeepWorkDesk is dark only, on purpose, the screen should
+  fade into the background while you work.
+*/
+:root {
+  --background: #0c1015;
+  --surface: #151a20;
+  --border: #252d38;
+  --ink: #e8eff5;
+  --muted: #8a9ab0;
+  --focus: #0ea5e9;
+  --rest: #22c55e;
+  --timerbg: #1e2a38;
+  --high: #22c55e;
+  --mid: #f59e0b;
+  --low: #ef4444;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--ink);
+}
+
+/* Numbers read cleaner in a monospace face, and the big countdown wants a
+   technical, precise feel. Apply .tabular to any figure that should line up. */
+.tabular {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Thin, quiet scrollbars so a long session list does not shout. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+/* The soft breathing glow around the timer ring while a block is running. */
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.animate-breathe {
+  animation: breathe 5s ease-in-out infinite;
+}
